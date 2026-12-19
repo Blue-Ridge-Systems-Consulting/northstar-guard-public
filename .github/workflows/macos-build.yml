@@ -18,8 +18,11 @@ permissions:
 jobs:
   build:
     runs-on: macos-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Build Intel dashboard launcher
         run: |
           clang -arch x86_64 -mmacosx-version-min=12.0 \
